@@ -1,0 +1,4 @@
+[console_scripts]
+protein-add-source-annotation = protein_annotator.source_annotation:main
+protein-annotate = protein_annotator.cli:main
+protein-annotate-simple = protein_annotator.simple_run:main
