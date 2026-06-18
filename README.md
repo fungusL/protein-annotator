@@ -67,7 +67,8 @@ For most users, run:
 This command produces two main output files:
 
     annotation_out/sample.annotation.tsv
-    annotation_out/sample.summary.tsv
+    annotation_out/sample.high_confidence.tsv
+    annotation_out/sample.summary.tsv 
 
 The final annotation table contains:
 
@@ -77,6 +78,7 @@ The final annotation table contains:
 - GO / KEGG / COG information
 - Pfam domain annotation
 - integrated evidence level
+The high-confidence table contains only proteins supported by DIAMOND, eggNOG-mapper and Pfam/HMMER at the same time.
 
 To keep intermediate files for debugging, add:
 
@@ -136,6 +138,7 @@ This step does not compare annotations. It only preserves original product names
 Main outputs:
 
     amphioxus_annotation_out/amphioxus.annotation.tsv
+    amphioxus_annotation_out/amphioxus.high_confidence.tsv
     amphioxus_annotation_out/amphioxus.summary.tsv
 
 ## Output columns
@@ -159,6 +162,10 @@ The final annotation table includes source annotation and multi-evidence functio
 - PFAMs
 - pfam_domains_hmmscan
 - annotation_evidence_level
+  
+The high-confidence table is a subset of the final annotation table. It only keeps rows with:
+annotation_evidence_level = diamond_eggnog_pfam_supported
+This means that the protein is supported by DIAMOND best-hit evidence, eggNOG orthology annotation and Pfam/HMMER domain evidence.
 
 ## Citation
 
